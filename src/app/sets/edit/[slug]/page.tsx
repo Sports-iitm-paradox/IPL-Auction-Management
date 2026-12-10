@@ -32,7 +32,7 @@ export default function EditSetPage() {
   const { data: set, isLoading: isLoadingSet } = useDoc<PlayerSet>(setRef);
   const assetsQuery = useMemoFirebase(() => firestore && assetType === 'player' ? query(collection(firestore, 'players')) : null, [firestore, assetType]);
   const { data: playerAssets, isLoading: isLoadingPlayers } = useCollection<AuctionAsset>(assetsQuery);
-  const assets: AuctionAsset[] | undefined = assetType === 'coach' ? COACH_CATALOGUE : playerAssets;
+  const assets: AuctionAsset[] | undefined = assetType === 'coach' ? COACH_CATALOGUE : (playerAssets ?? undefined);
   const isLoadingAssets = assetType === 'player' && isLoadingPlayers;
 
   useEffect(() => {

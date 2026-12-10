@@ -10,7 +10,6 @@ import { cn, shuffleArray } from '@/lib/utils';
 import Image from 'next/image';
 import { useFirestore, useUser, useDoc, useMemoFirebase, updateDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { doc, serverTimestamp, DocumentReference } from 'firebase/firestore';
-import { useToast } from '@/hooks/use-toast';
 import confetti from 'canvas-confetti';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from '@/components/ui/badge';
@@ -32,7 +31,6 @@ export default function FullScreenView({ set }: { set: PlayerSet }) {
   const router = useRouter();
   const firestore = useFirestore();
   const { user } = useUser();
-  const { toast } = useToast();
   
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [timer, setTimer] = useState<number>(DEFAULT_TIMER);
