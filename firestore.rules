@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // A single designated account is the trusted operator. Do not use client-supplied
+    // userId fields or ownership claims as the authorization boundary.
+    function auctionStaff() {
+      return signedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email == 'sports@iitmparadox.org';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn() && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(['admin', 'isAdmin', 'role', 'permissions']);
+      allow update: if signedIn() && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['admin', 'isAdmin', 'role', 'permissions']);
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Catalogue and auction-round data is publicly readable for the no-login experience.
+    // All writes are restricted to the exact staff email above.
+    match /players/{playerId} {
+      allow read: if true;
+      allow create, update, delete: if auctionStaff();
+    }
+
+    // Coach catalogue is bundled as a static source catalogue; the legacy
+    // Firestore collection is intentionally closed to prevent stale divergence.
+    match /coaches/{coachId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /sets/{setId} {
+      allow read: if true;
+      allow create, update, delete: if auctionStaff();
+    }
+
+    // Public can follow the live floor and franchise summaries; only staff can mutate
+    // operational state, preventing anonymous lot manipulation or budget tampering.
+    match /activeAuctions/{auctionId} {
+      allow read: if true;
+      allow create, update, delete: if auctionStaff();
+    }
+
+    match /squads/{houseId} {
+      allow read: if true;
+      allow create, update, delete: if auctionStaff();
+    }
+  }
+}
