@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowUpRight, Gavel, Users, ShieldCheck, Plus, Database, ChevronRight, ContactRound } from 'lucide-react';
+import { ArrowUpRight, Gavel, Users, Plus, Database, ContactRound } from 'lucide-react';
 import { PlayerSet } from '@/lib/player-data';
 import { COACH_CATALOGUE } from '@/lib/coach-catalogue';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
