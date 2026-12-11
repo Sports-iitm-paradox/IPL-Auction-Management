@@ -171,7 +171,7 @@ export default function PlayersPage() {
   }
 
   return (
-    <div className="player-workspace w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-4">
+    <div className="player-workspace w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8 px-3 sm:px-6 lg:px-8">
       <div className="ops-page-heading"><div><span className="ops-eyebrow">STAFF WORKSPACE / DATABASE</span><h1>Player registry</h1><p>Maintain the master player pool used by auction rounds.</p></div><div className="ops-heading-tag"><Users size={16}/> ROSTER MANAGEMENT</div></div>
       {!isStaff && <div className="rounded-lg border border-border bg-card/60 px-5 py-4 text-sm text-muted-foreground">Public catalogue view. Player records are visible without signing in; editing is restricted to <strong className="text-foreground">sports@iitmparadox.org</strong>. <a className="underline underline-offset-4" href="/login">Staff sign in</a>.</div>}
       {isStaff && <Card className="player-form-panel bg-card/90 backdrop-blur-md">

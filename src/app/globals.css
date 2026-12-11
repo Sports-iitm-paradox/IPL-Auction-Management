@@ -147,7 +147,7 @@ main:not(:has(.auction-home)) [class*="bg-primary"] {color:#170a11!important}
 .ops-page-heading p{font-size:13px;color:#8e8b95;margin:0;line-height:1.6}
 .ops-heading-tag{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid #302c35;border-radius:5px;color:#aaa6b1;font-size:9px;letter-spacing:.13em;font-weight:700;white-space:nowrap}
 .ops-heading-tag svg{color:var(--mg-pink)}
-.player-workspace{display:grid;grid-template-columns:minmax(350px,.78fr) minmax(0,1.35fr);align-items:start;gap:22px}
+.player-workspace{display:flex;flex-direction:column;align-items:stretch;gap:22px;width:100%;max-width:1440px}
 .player-form-panel,.player-roster-panel,.set-composer-card,.import-card,.squad-directory-card{background:#121217!important;border:1px solid #302d36!important;border-radius:10px!important;box-shadow:0 18px 48px rgba(0,0,0,.13)!important;overflow:hidden}
 .player-form-panel .player-panel-header,.player-roster-panel .player-panel-header{padding:23px 24px 17px;border-bottom:1px solid #26242c}
 .player-form-panel .card-title,.player-roster-panel .card-title{font-family:Inter,sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important;color:#f1edf3}
@@ -158,6 +158,9 @@ main:not(:has(.auction-home)) [class*="bg-primary"] {color:#170a11!important}
 .player-form-panel .player-form-footer{padding:17px 24px 23px;border-top:1px solid #26242c;display:flex;gap:9px}
 .player-form-panel button[type=submit]{background:var(--mg-pink)!important;color:#170a11!important;border-radius:5px!important;font-size:12px!important;font-weight:750!important;padding:0 20px}
 .player-roster-panel .player-roster-content{padding:0!important}
+.player-roster-panel{width:100%;min-width:0;align-self:stretch}
+.player-roster-panel .overflow-x-auto{width:100%;min-width:0}
+.player-roster-panel table{width:100%;min-width:900px;table-layout:auto}
 .player-roster-panel table{border-collapse:collapse}
 .player-roster-panel th{height:43px;padding:0 15px;background:#19181e;color:#8d8994!important;border-bottom:1px solid #302d36!important}
 .player-roster-panel td{padding:13px 15px;border-bottom:1px solid #24222a;color:#c7c3cc}
@@ -209,7 +212,7 @@ main:not(:has(.auction-home)) [class*="bg-primary"] {color:#170a11!important}
 .import-card code{font-size:11px!important;line-height:1.8!important;color:#aaa6b1!important;border:0!important;background:transparent!important;padding:0!important}
 .import-card input[type=file]{min-height:110px;padding:28px;border:1px dashed #51404b!important;background:rgba(255,105,175,.025)!important;display:flex;align-items:center}
 .import-card button{height:48px;border-radius:5px!important;background:var(--mg-pink)!important;color:#180a12!important;font-size:12px!important;font-weight:750!important}
-@media(max-width:1100px){.player-workspace{grid-template-columns:1fr}.player-form-panel{position:relative}.player-form-panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.squad-row>div:first-child{padding:20px!important}}
+@media(max-width:1100px){.player-workspace{flex-direction:column}.player-form-panel{position:relative}.player-form-panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.squad-row>div:first-child{padding:20px!important}}
 @media(max-width:700px){.ops-page-heading{align-items:flex-start;flex-direction:column;margin-bottom:22px}.ops-heading-tag{display:none}.player-workspace{gap:15px}.player-form-panel .grid{grid-template-columns:1fr}.player-form-panel .player-panel-header,.player-roster-panel .player-panel-header{padding:19px}.player-form-panel .player-form-content{padding:18px}.player-form-panel .player-form-footer{padding:15px 18px}.player-roster-panel th,.player-roster-panel td{padding:11px 9px}.set-composer-content{padding:18px!important}.set-composer-card .set-composer-header{padding:20px}.player-selection-list ul{grid-template-columns:1fr}.set-composer-card .set-composer-footer{padding:16px 18px}.import-card .import-card-header,.import-card .import-card-content{padding:20px}.squad-row>div:first-child{gap:12px!important;padding:16px!important}.squad-row .font-headline.text-4xl{font-size:23px!important}.squad-row .font-mono.text-5xl{font-size:28px!important}}
 
 .auction-live-stage{padding:28px 20px 48px;background:radial-gradient(ellipse at 75% 12%,rgba(255,105,175,.07),transparent 35%),#0b0b0f!important}
