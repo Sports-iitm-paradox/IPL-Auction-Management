@@ -11,8 +11,8 @@ import { AuctionAsset, AuctionAssetType, Coach, Player, PlayerSet } from '@/lib/
 import { Checkbox } from '@/components/ui/checkbox';
 import { ArrowLeft, Users, ContactRound, UserRound } from 'lucide-react';
 import Link from 'next/link';
-import { useUser, useFirestore, useCollection, useDoc, updateDocumentNonBlocking, useMemoFirebase } from '@/firebase';
-import { collection, query, doc } from 'firebase/firestore';
+import { useUser, useFirestore, useDoc, updateDocumentNonBlocking, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { isAuctionStaff } from '@/lib/access';
 import { COACH_CATALOGUE } from '@/lib/coach-catalogue';
 import { OFFICIAL_PLAYER_CATALOGUE } from '@/lib/player-catalogue';
@@ -31,10 +31,7 @@ export default function EditSetPage() {
 
   const setRef = useMemoFirebase(() => firestore && slug ? doc(firestore, 'sets', slug as string) : null, [firestore, slug]);
   const { data: set, isLoading: isLoadingSet } = useDoc<PlayerSet>(setRef);
-  const assetsQuery = useMemoFirebase(() => firestore && assetType === 'player' ? query(collection(firestore, 'players')) : null, [firestore, assetType]);
-  const { data: playerAssets, isLoading: isLoadingPlayers } = useCollection<AuctionAsset>(assetsQuery);
-  const assets: AuctionAsset[] | undefined = assetType === 'coach' ? COACH_CATALOGUE : (playerAssets ?? undefined);
-  const isLoadingAssets = assetType === 'player' && isLoadingPlayers;
+  const assets: AuctionAsset[] = assetType === 'coach' ? COACH_CATALOGUE : OFFICIAL_PLAYER_CATALOGUE;
 
   useEffect(() => {
     if (!set) return;
@@ -62,7 +59,7 @@ export default function EditSetPage() {
   };
 
   if (!isStaff) return <div className="mx-auto max-w-xl py-24 px-5 text-center"><h1 className="text-3xl font-semibold">Staff access required</h1><p className="mt-3 text-muted-foreground">Only {`sports@iitmparadox.org`} can modify auction rounds.</p><Button asChild className="mt-6"><Link href="/login">Staff sign in</Link></Button></div>;
-  if (isLoadingSet || isLoadingAssets) return <div className="w-full text-center py-20">Loading workspace…</div>;
+  if (isLoadingSet) return <div className="w-full text-center py-20">Loading workspace…</div>;
   if (!set) return <div className="w-full text-center py-20"><p>Auction set not found.</p><Button variant="outline" asChild className="mt-4"><Link href="/"><ArrowLeft className="mr-2" /> Back to Sets</Link></Button></div>;
 
   return (

@@ -18,6 +18,7 @@ export interface Player extends DocumentData {
   points?: number;
   auctionInsight?: string;
   setNumber?: number;
+  catalogueSet?: string;
   imageUrl?: string;
 }
 

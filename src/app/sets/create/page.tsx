@@ -11,8 +11,8 @@ import { AuctionAsset, AuctionAssetType, Coach, Player, PlayerSet } from '@/lib/
 import { Checkbox } from '@/components/ui/checkbox';
 import { ArrowLeft, Users, ContactRound, UserRound } from 'lucide-react';
 import Link from 'next/link';
-import { useUser, useFirestore, useCollection, addDocumentNonBlocking, useMemoFirebase } from '@/firebase';
-import { collection, query } from 'firebase/firestore';
+import { useUser, useFirestore, addDocumentNonBlocking, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 import { isAuctionStaff } from '@/lib/access';
 import { COACH_CATALOGUE } from '@/lib/coach-catalogue';
 import { OFFICIAL_PLAYER_CATALOGUE } from '@/lib/player-catalogue';
@@ -27,12 +27,7 @@ export default function CreateSetPage() {
   const isStaff = isAuctionStaff(user);
   const firestore = useFirestore();
 
-  const assetsQuery = useMemoFirebase(() => firestore && assetType === 'player' ? query(collection(firestore, 'players')) : null, [firestore, assetType]);
-  const { data: playerAssets, isLoading: isLoadingPlayers } = useCollection<AuctionAsset>(assetsQuery);
-  const assets: AuctionAsset[] | undefined = assetType === 'coach'
-    ? COACH_CATALOGUE
-    : [...OFFICIAL_PLAYER_CATALOGUE, ...(playerAssets || []).filter(p => !OFFICIAL_PLAYER_CATALOGUE.some(c => c.id === p.id))];
-  const isLoadingAssets = assetType === 'player' && isLoadingPlayers;
+  const assets: AuctionAsset[] = assetType === 'coach' ? COACH_CATALOGUE : OFFICIAL_PLAYER_CATALOGUE;
 
   const setsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'sets') : null, [firestore]);
 
@@ -78,8 +73,8 @@ export default function CreateSetPage() {
           <div className="space-y-2"><Label htmlFor="set-name">Auction set name</Label><Input id="set-name" placeholder={assetType === 'coach' ? 'e.g. Head Coaches · Tier 1' : 'e.g. Marquee Players · Round 1'} value={setName} onChange={e => setSetName(e.target.value)} /></div>
           <div className="space-y-2">
             <Label>Select {assetType === 'coach' ? 'coaches' : 'players'}</Label>
-            {isLoadingAssets && <Card><CardContent className="p-4"><div className="h-40 animate-pulse rounded-md bg-muted" /></CardContent></Card>}
-            {!isLoadingAssets && assets?.length ? (
+            
+            {assets.length ? (
               <Card><CardContent className="player-selection-list p-4 max-h-[480px] overflow-y-auto">
                 <ul className="space-y-2">
                   {assets.map(asset => <li key={asset.id} className="asset-select-row">
@@ -90,9 +85,9 @@ export default function CreateSetPage() {
                   </li>)}
                 </ul>
               </CardContent></Card>
-            ) : !isLoadingAssets ? (
+            ) : (
               <div className="text-center py-10 border-2 border-dashed rounded-lg"><Users className="mx-auto h-12 w-12 text-muted-foreground" /><h3 className="mt-4 text-lg font-medium">No {assetType === 'coach' ? 'coach records available' : 'official player catalogue bundled'}</h3><p className="mt-1 text-sm text-muted-foreground">{assetType === 'coach' ? 'The embedded coach catalogue could not be loaded. Check src/lib/coach-catalogue.ts.' : 'The official player catalogue is bundled into the website.'}</p></div>
-            ) : null}
+            )}
           </div>
           <p className="text-sm text-muted-foreground font-medium">{selectedAssets.length} {assetType === 'coach' ? 'coach' : 'player'} lot(s) selected.</p>
         </CardContent>
