@@ -29,12 +29,20 @@ export default function ImportPage() {
     const rows = (parsed.data || []).filter(row => Array.isArray(row) && row.some(cell => String(cell ?? '').trim()));
     const headerIndex = rows.findIndex(row => row.some(cell => String(cell ?? '').trim() === 'List Sr.No.'));
     if (headerIndex < 0) throw new Error('Could not find the catalogue header row. Expected “List Sr.No.”.');
-    const headers = rows[headerIndex].map(cell => String(cell ?? '').trim());
+    const headers = rows[headerIndex].map(cell => String(cell ?? '').replace(/^\\ufeff/, '').trim());
     return rows.slice(headerIndex + 1).map(row => {
       const result: Row = {};
       headers.forEach((header, index) => { if (header) result[header] = String(row[index] ?? '').trim(); });
       return result;
     }).filter(row => Object.values(row).some(Boolean));
+  };
+
+  // Resolve CSV headers case-insensitively and tolerate punctuation/spacing variants.
+  const field = (row: Row, ...names: string[]) => {
+    const normalize = (value: string) => value.toLowerCase().replace(/\\ufeff/g, '').replace(/[^a-z0-9]/g, '');
+    const wanted = new Set(names.map(normalize));
+    const key = Object.keys(row).find(header => wanted.has(normalize(header)));
+    return key ? String(row[key] ?? '').trim() : '';
   };
 
   const num = (value: unknown, fallback = 0) => {
@@ -71,8 +79,11 @@ export default function ImportPage() {
         id: assetRef.id, assetType: 'player', playerName, firstName, surname,
         playerNumber: serial, userId: user.uid, country: row['Country'] || '',
         specialism: row['Specialism'] || '', cua: row['C/U/A'] || '',
-        reservePrice: num(row['Reserve Price Rs Lakh']), points: num(row['Points']),
-        setNumber: num(row['Set No.']), catalogueSet: row['Set'] || '',
+        reservePrice: num(field(row, 'Reserve Price Rs Lakh', 'Reserve Price')),
+        points: num(field(row, 'Points')),
+        auctionInsight: field(row, 'Auction Insight', 'Auction Insights', 'Scouting Insight'),
+        imageUrl: field(row, 'Image URL', 'Image Url', 'Player Image URL', 'Player Image', 'Photo URL', 'Image'),
+        setNumber: num(field(row, 'Set No.')), catalogueSet: field(row, 'Set'),
         source: 'official-catalogue',
       };
       assets.push(asset);

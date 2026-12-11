@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowUpRight, Gavel, Users, ShieldCheck, Plus, ChevronRight, ContactRound } from 'lucide-react';
+import { ArrowUpRight, Gavel, Users, ShieldCheck, Plus, Database, ChevronRight, ContactRound } from 'lucide-react';
 import { PlayerSet } from '@/lib/player-data';
 import { COACH_CATALOGUE } from '@/lib/coach-catalogue';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
@@ -58,7 +58,7 @@ export default function Home() {
       <section className="sets-section">
         <div className="section-heading">
           <div><span className="section-kicker">THE AUCTION CATALOGUE</span><h2>Sets &amp; pools</h2><p>Player rounds and the dedicated coaches set, together on the auction floor.</p></div>
-          
+          {isStaff && <Link className="text-link" href="/import"><Database size={15}/> Manage catalogues <ArrowUpRight size={15}/></Link>}
         </div>
         {loading ? <div className="sets-grid">{[1,2,3].map(i=><div className="set-skeleton" key={i}/>)}{coachSetCard}</div> :
           <div className="sets-grid">
@@ -70,7 +70,7 @@ export default function Home() {
             {coachSetCard}
           </div>
         }
-        {!loading && playerSets.length === 0 && <div className="empty-floor"><div className="empty-icon"><Gavel size={24}/></div><div><h3>Player rounds are being prepared.</h3><p>The official Coaches Set 43 is available above. Published player rounds will appear here.</p></div></div>}
+        {!loading && playerSets.length === 0 && <div className="empty-floor"><div className="empty-icon"><Gavel size={24}/></div><div><h3>Player rounds are being prepared.</h3><p>The official Coaches Set 43 is available above. Published player rounds will appear here.</p></div>{isStaff && <Button asChild className="primary-cta"><Link href="/import">Import player catalogue <ArrowUpRight size={16}/></Link></Button>}</div>}
       </section>
       <section className="home-bottom-links">
         <Link href="/squads"><span className="bottom-link-icon"><ShieldCheck size={19}/></span><span><b>Franchise standings</b><small>Budgets, rosters and squad summaries</small></span><ArrowUpRight size={17}/></Link>

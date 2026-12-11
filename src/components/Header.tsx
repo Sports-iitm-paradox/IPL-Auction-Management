@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ChevronDown, Users, PlusCircle, ShieldCheck, LogOut, BookOpen, Trophy, ContactRound } from "lucide-react";
+import { Menu, ChevronDown, Upload, Users, PlusCircle, ShieldCheck, LogOut, BookOpen, Trophy, ContactRound } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   DropdownMenu,
@@ -41,7 +41,7 @@ export default function Header() {
     { href: "/players", label: "Player registry", icon: Users },
     { href: "/coaches", label: "Coach catalogue", icon: ContactRound },
     { href: "/sets/create", label: "Create round", icon: PlusCircle },
-    
+    { href: "/import", label: "Import data", icon: Upload },
   ];
 
   const renderLinks = (mobile = false) => (

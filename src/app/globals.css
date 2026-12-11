@@ -147,10 +147,7 @@ main:not(:has(.auction-home)) [class*="bg-primary"] {color:#170a11!important}
 .ops-page-heading p{font-size:13px;color:#8e8b95;margin:0;line-height:1.6}
 .ops-heading-tag{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid #302c35;border-radius:5px;color:#aaa6b1;font-size:9px;letter-spacing:.13em;font-weight:700;white-space:nowrap}
 .ops-heading-tag svg{color:var(--mg-pink)}
-.player-workspace{display:block!important;width:min(100%,1600px)!important;max-width:1600px!important;margin-inline:auto!important;align-items:stretch}
-.player-roster-panel{width:100%!important;max-width:none!important}
-.player-roster-panel table{width:100%;table-layout:auto}
-.player-roster-panel .overflow-x-auto{width:100%;max-width:100%}
+.player-workspace{display:grid;grid-template-columns:minmax(350px,.78fr) minmax(0,1.35fr);align-items:start;gap:22px}
 .player-form-panel,.player-roster-panel,.set-composer-card,.import-card,.squad-directory-card{background:#121217!important;border:1px solid #302d36!important;border-radius:10px!important;box-shadow:0 18px 48px rgba(0,0,0,.13)!important;overflow:hidden}
 .player-form-panel .player-panel-header,.player-roster-panel .player-panel-header{padding:23px 24px 17px;border-bottom:1px solid #26242c}
 .player-form-panel .card-title,.player-roster-panel .card-title{font-family:Inter,sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important;color:#f1edf3}
