@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { AuctionAsset, AuctionAssetType, Coach, Player, PlayerSet } from '@/lib/player-data';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ArrowLeft, Users, PlusCircle, ContactRound, UserRound } from 'lucide-react';
+import { ArrowLeft, Users, ContactRound, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import { useUser, useFirestore, useCollection, addDocumentNonBlocking, useMemoFirebase } from '@/firebase';
 import { collection, query } from 'firebase/firestore';
