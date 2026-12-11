@@ -57,7 +57,7 @@ npm start
 ## Public and staff access
 
 - Public visitors can browse catalogues, published sets, live broadcasts, franchise summaries, and the rulebook without signing in.
-- The only staff identity is `sports@iitmparadox.org`. Client-side visibility checks improve UX; Firestore rules enforce authorization.
+- Authorized staff identities are `sports@iitmparadox.org` and `auctio-ace@iitmparadox.org`. Client-side visibility checks improve UX; Firestore rules enforce authorization.
 - Anonymous writes are intentionally prohibited. Allowing public writes would expose auction state, roster and budget integrity, and catalogue deletion to tampering.
 
 ## Collections

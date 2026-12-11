@@ -27,7 +27,7 @@ import { useAuth } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AuthError, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { AUTHORIZED_STAFF_EMAIL } from '@/lib/access';
+import { AUTHORIZED_STAFF_EMAILS } from '@/lib/access';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
@@ -47,20 +47,21 @@ export default function LoginPage() {
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: AUTHORIZED_STAFF_EMAIL,
+      email: AUTHORIZED_STAFF_EMAILS[0],
       password: '',
     },
   });
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
     setFirebaseError(null);
-    if (data.email.trim().toLowerCase() !== AUTHORIZED_STAFF_EMAIL) {
-      setFirebaseError(`Only ${AUTHORIZED_STAFF_EMAIL} is authorized for staff operations.`);
+    const email = data.email.trim().toLowerCase();
+    if (!AUTHORIZED_STAFF_EMAILS.includes(email as (typeof AUTHORIZED_STAFF_EMAILS)[number])) {
+      setFirebaseError('This email is not authorized for staff operations.');
       return;
     }
     try {
-      const credential = await signInWithEmailAndPassword(auth, AUTHORIZED_STAFF_EMAIL, data.password);
-      if (credential.user.email?.toLowerCase() !== AUTHORIZED_STAFF_EMAIL) {
+      const credential = await signInWithEmailAndPassword(auth, email, data.password);
+      if (!AUTHORIZED_STAFF_EMAILS.includes((credential.user.email || '').trim().toLowerCase() as (typeof AUTHORIZED_STAFF_EMAILS)[number])) {
         await signOut(auth);
         setFirebaseError('This Firebase account is not the authorized staff account.');
         return;
@@ -76,6 +77,7 @@ export default function LoginPage() {
       switch (authError.code) {
         case 'auth/user-not-found':
         case 'auth/wrong-password':
+        case 'auth/invalid-credential':
           errorMessage = 'Invalid email or password.';
           break;
         case 'auth/invalid-email':
@@ -110,7 +112,7 @@ export default function LoginPage() {
       <div className="login-intro">
         <span className="login-kicker">MARGAZHI’27 · STAFF WORKSPACE</span>
         <h1 className="login-title">Good to have you<br/>back on the floor.</h1>
-        <p className="login-desc">Public access does not require an account. Sign in only with the designated staff email to manage catalogues and auction rounds.</p>
+        <p className="login-desc">Public access does not require an account. Sign in with an authorized staff account to manage catalogues and auction rounds.</p>
       </div>
       <Card className="login-card">
         <Form {...form}>
@@ -134,7 +136,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em]">Email address</FormLabel>
                     <FormControl>
-                      <Input placeholder="sports@iitmparadox.org" {...field} className="rounded-none border-2 border-foreground bg-card focus:ring-0 focus:border-primary" />
+                      <Input placeholder="Authorized staff email" {...field} className="rounded-none border-2 border-foreground bg-card focus:ring-0 focus:border-primary" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

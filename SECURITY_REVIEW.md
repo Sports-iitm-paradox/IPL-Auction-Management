@@ -14,14 +14,14 @@
 
 ## Firestore rules
 - Public `read` for `/players`, `/sets`, `/activeAuctions`, and `/squads`. Coach catalogue records are compiled into `src/lib/coach-catalogue.ts`; legacy Firestore `/coaches` reads and writes are denied.
-- `create/update/delete` for those collections requires an authenticated token whose email exactly matches `sports@iitmparadox.org`.
+- `create/update/delete` for those collections requires an authenticated token whose email is on the explicit staff allowlist.
 - `/users/{uid}` remains user-scoped and cannot self-assign `admin`, `isAdmin`, `role`, or `permissions`.
 - There is no catch-all allow rule. Unmatched collections are denied by default.
 - Do **not** change operational collections to anonymous write access. Anyone with public writes could alter the hammer result, bids, lot status, budgets, rosters, or delete catalogue data. “No login to view/use the public portal” is not equivalent to “unauthenticated Firestore administrator.”
 
 ## Required deployment steps
 1. Deploy the included `firestore.rules` to the exact Firebase project used by the app. ZIP changes do not update live Firebase rules.
-2. Confirm `sports@iitmparadox.org` exists in Firebase Authentication and can sign in using email/password.
+2. Confirm both authorized staff accounts exist in Firebase Authentication and can sign in using email/password.
 3. Confirm the app's Firebase project configuration points to that same project.
 4. Test anonymous reads and denied writes; test staff CRUD/import/auction control; test another signed-in email is denied in Firebase Emulator Suite.
 5. Restrict the Firebase Web API key in Google Cloud Console by HTTP referrers and API allowlist. The web API key is expected to be client-visible; it is not a secret credential.

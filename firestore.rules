@@ -5,12 +5,12 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // A single designated account is the trusted operator. Do not use client-supplied
-    // userId fields or ownership claims as the authorization boundary.
+    // Explicit staff allowlist. Do not use client-supplied userId fields or
+    // ownership claims as the authorization boundary.
     function auctionStaff() {
       return signedIn()
         && request.auth.token.email != null
-        && request.auth.token.email == 'sports@iitmparadox.org';
+        && request.auth.token.email in ['sports@iitmparadox.org', 'auctio-ace@iitmparadox.org'];
     }
 
     match /users/{userId} {

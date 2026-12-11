@@ -1,8 +1,12 @@
 import type { User } from 'firebase/auth';
 
-export const AUTHORIZED_STAFF_EMAIL = 'sports@iitmparadox.org';
+export const AUTHORIZED_STAFF_EMAILS = [
+  'sports@iitmparadox.org',
+  'auctio-ace@iitmparadox.org',
+] as const;
 
-/** Client-side affordance only; Firestore rules enforce the same identity server-side. */
+/** Client-side affordance only; Firestore rules enforce the same identities server-side. */
 export function isAuctionStaff(user: User | null | undefined): boolean {
-  return user?.email?.trim().toLowerCase() === AUTHORIZED_STAFF_EMAIL;
+  const email = user?.email?.trim().toLowerCase();
+  return !!email && AUTHORIZED_STAFF_EMAILS.includes(email as (typeof AUTHORIZED_STAFF_EMAILS)[number]);
 }
