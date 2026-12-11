@@ -15,6 +15,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Player } from '@/lib/player-data';
+import { OFFICIAL_PLAYER_CATALOGUE } from '@/lib/player-catalogue';
 import { Trash2, UserPlus, Users, Edit, X } from 'lucide-react';
 import {
   Form,
@@ -68,7 +69,8 @@ export default function PlayersPage() {
 
   const playersQuery = useMemoFirebase(() => playersCollection ? query(playersCollection) : null, [playersCollection]);
 
-  const { data: players, isLoading: isLoadingPlayers } = useCollection<Player>(playersQuery);
+  const { data: storedPlayers, isLoading: isLoadingPlayers } = useCollection<Player>(playersQuery);
+  const players = [...OFFICIAL_PLAYER_CATALOGUE, ...(storedPlayers || []).filter(p => !OFFICIAL_PLAYER_CATALOGUE.some(c => c.id === p.id))];
 
   const form = useForm<PlayerFormData>({
     resolver: zodResolver(playerSchema),
@@ -407,7 +409,7 @@ export default function PlayersPage() {
               <div className="text-center py-20 border-2 border-dashed border-muted m-6 rounded-lg">
                   <Users className="mx-auto h-12 w-12 text-muted-foreground opacity-20" />
                   <h3 className="mt-4 text-lg font-medium">No Players Yet</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">The player catalogue has not been imported yet. Authorized staff can load it from the Import Centre.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">The official 208-player catalogue is bundled with this release.</p>
               </div>
             )
           )}

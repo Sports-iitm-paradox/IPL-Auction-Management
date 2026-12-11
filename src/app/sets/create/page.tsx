@@ -15,6 +15,7 @@ import { useUser, useFirestore, useCollection, addDocumentNonBlocking, useMemoFi
 import { collection, query } from 'firebase/firestore';
 import { isAuctionStaff } from '@/lib/access';
 import { COACH_CATALOGUE } from '@/lib/coach-catalogue';
+import { OFFICIAL_PLAYER_CATALOGUE } from '@/lib/player-catalogue';
 
 export default function CreateSetPage() {
   const [assetType, setAssetType] = useState<AuctionAssetType>('player');
@@ -88,7 +89,7 @@ export default function CreateSetPage() {
                 </ul>
               </CardContent></Card>
             ) : !isLoadingAssets ? (
-              <div className="text-center py-10 border-2 border-dashed rounded-lg"><Users className="mx-auto h-12 w-12 text-muted-foreground" /><h3 className="mt-4 text-lg font-medium">No {assetType === 'coach' ? 'coach records available' : 'player catalogue imported'}</h3><p className="mt-1 text-sm text-muted-foreground">{assetType === 'coach' ? 'The embedded coach catalogue could not be loaded. Check src/lib/coach-catalogue.ts.' : 'Import the official player CSV or upload your prepared catalogue to continue.'}</p>{assetType === 'player' && <div className="mt-6"><Button asChild><Link href="/import"><PlusCircle className="mr-2" /> Open Import Centre</Link></Button></div>}</div>
+              <div className="text-center py-10 border-2 border-dashed rounded-lg"><Users className="mx-auto h-12 w-12 text-muted-foreground" /><h3 className="mt-4 text-lg font-medium">No {assetType === 'coach' ? 'coach records available' : 'official player catalogue bundled'}</h3><p className="mt-1 text-sm text-muted-foreground">{assetType === 'coach' ? 'The embedded coach catalogue could not be loaded. Check src/lib/coach-catalogue.ts.' : 'The official player catalogue is bundled into the website.'}</p></div>
             ) : null}
           </div>
           <p className="text-sm text-muted-foreground font-medium">{selectedAssets.length} {assetType === 'coach' ? 'coach' : 'player'} lot(s) selected.</p>

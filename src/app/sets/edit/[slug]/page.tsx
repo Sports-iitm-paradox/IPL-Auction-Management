@@ -15,6 +15,7 @@ import { useUser, useFirestore, useCollection, useDoc, updateDocumentNonBlocking
 import { collection, query, doc } from 'firebase/firestore';
 import { isAuctionStaff } from '@/lib/access';
 import { COACH_CATALOGUE } from '@/lib/coach-catalogue';
+import { OFFICIAL_PLAYER_CATALOGUE } from '@/lib/player-catalogue';
 
 export default function EditSetPage() {
   const [assetType, setAssetType] = useState<AuctionAssetType>('player');
@@ -79,7 +80,7 @@ export default function EditSetPage() {
           <div className="space-y-2"><Label>Select {assetType === 'coach' ? 'coaches' : 'players'}</Label>
             {assets?.length ? <Card><CardContent className="player-selection-list p-4 max-h-[480px] overflow-y-auto"><ul className="space-y-2">
               {assets.map(asset => <li key={asset.id} className="asset-select-row"><Checkbox checked={selectedAssets.some(x => x.id === asset.id)} onCheckedChange={checked => toggleAsset(asset, checked === true)} id={`asset-${asset.id}`} /><span className="font-mono text-muted-foreground w-10 text-center">#{asset.playerNumber}</span><label htmlFor={`asset-${asset.id}`} className="font-medium cursor-pointer flex-1"><span>{asset.playerName}</span><small>{assetType === 'coach' ? `${(asset as Coach).coachTier || 'Coach'} · ${(asset as Coach).previousPlayingRole || ''}` : `${(asset as Player).specialism || 'Player'} · ${(asset as Player).country || ''}`}</small></label><span className="asset-select-price">₹{asset.reservePrice ?? 0}L</span></li>)}
-            </ul></CardContent></Card> : <div className="text-center py-10 border-2 border-dashed rounded-lg"><Users className="mx-auto h-12 w-12 text-muted-foreground"/><h3 className="mt-4 text-lg font-medium">No {assetType === 'coach' ? 'coach records available' : 'player catalogue imported'}</h3><p className="mt-1 text-sm text-muted-foreground">{assetType === 'coach' ? 'The embedded coach catalogue could not be loaded. Check src/lib/coach-catalogue.ts.' : 'Import the player catalogue before editing this set.'}</p>{assetType === 'player' && <Button asChild className="mt-5"><Link href="/import">Open Import Centre</Link></Button>}</div>}
+            </ul></CardContent></Card> : <div className="text-center py-10 border-2 border-dashed rounded-lg"><Users className="mx-auto h-12 w-12 text-muted-foreground"/><h3 className="mt-4 text-lg font-medium">No {assetType === 'coach' ? 'coach records available' : 'official player catalogue bundled'}</h3><p className="mt-1 text-sm text-muted-foreground">{assetType === 'coach' ? 'The embedded coach catalogue could not be loaded. Check src/lib/coach-catalogue.ts.' : 'The official player catalogue is bundled into the website.'}</p></div>}
           </div>
           <p className="text-sm text-muted-foreground font-medium">{selectedAssets.length} selected.</p>
         </CardContent>
