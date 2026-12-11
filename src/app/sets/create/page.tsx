@@ -29,7 +29,9 @@ export default function CreateSetPage() {
 
   const assetsQuery = useMemoFirebase(() => firestore && assetType === 'player' ? query(collection(firestore, 'players')) : null, [firestore, assetType]);
   const { data: playerAssets, isLoading: isLoadingPlayers } = useCollection<AuctionAsset>(assetsQuery);
-  const assets: AuctionAsset[] | undefined = assetType === 'coach' ? COACH_CATALOGUE : (playerAssets ?? undefined);
+  const assets: AuctionAsset[] | undefined = assetType === 'coach'
+    ? COACH_CATALOGUE
+    : [...OFFICIAL_PLAYER_CATALOGUE, ...(playerAssets || []).filter(p => !OFFICIAL_PLAYER_CATALOGUE.some(c => c.id === p.id))];
   const isLoadingAssets = assetType === 'player' && isLoadingPlayers;
 
   const setsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'sets') : null, [firestore]);
