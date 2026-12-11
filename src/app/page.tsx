@@ -31,10 +31,9 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" /> OFFICIAL AUCTION FLOOR <span className="eyebrow-year">M’27 / IPL</span></div>
           <h1>Build your<br/><em>winning XI.</em></h1>
-          <p className="hero-sub">The official IPL Auction Showdown experience for Margazhi’27. Explore the player pool and head-coach catalogue, follow auction lots, and watch each franchise build its team.</p>
+          <p className="hero-sub">The official IPL Auction Showdown experience for Margazhi’27. Explore the player pool and head-coach catalogue, follow auction lots, and follow the live auction.</p>
           <div className="hero-actions">
             {isStaff ? <Button asChild className="primary-cta"><Link href="/sets/create"><Plus size={17}/> Create auction set</Link></Button> : <Button asChild className="primary-cta"><Link href="/players">Explore player pool <ArrowUpRight size={17}/></Link></Button>}
-            <Button variant="outline" asChild className="secondary-cta"><Link href="/squads">Franchise overview <ChevronRight size={17}/></Link></Button>
           </div>
           <div className="hero-trustline"><span>42 PLAYER SETS</span><i/> <span>01 COACHES SET</span><i/> <span>ONE ₹80 CR PURSE</span></div>
         </div>
@@ -73,7 +72,6 @@ export default function Home() {
         {!loading && playerSets.length === 0 && <div className="empty-floor"><div className="empty-icon"><Gavel size={24}/></div><div><h3>Player rounds are being prepared.</h3><p>The official Coaches Set 43 is available above. Published player rounds will appear here.</p></div>{isStaff && <Button asChild className="primary-cta"><Link href="/import">Import player catalogue <ArrowUpRight size={16}/></Link></Button>}</div>}
       </section>
       <section className="home-bottom-links">
-        <Link href="/squads"><span className="bottom-link-icon"><ShieldCheck size={19}/></span><span><b>Franchise standings</b><small>Budgets, rosters and squad summaries</small></span><ArrowUpRight size={17}/></Link>
         <Link href="/rulebook"><span className="bottom-link-icon"><Gavel size={19}/></span><span><b>Official event rules</b><small>Eligibility, auction protocol and scoring</small></span><ArrowUpRight size={17}/></Link>
         <Link href="/players"><span className="bottom-link-icon"><Users size={19}/></span><span><b>Player catalogue</b><small>208 player records across 42 sets</small></span><ArrowUpRight size={17}/></Link>
         <Link href="/coaches"><span className="bottom-link-icon"><ContactRound size={19}/></span><span><b>Coaches · Set 43</b><small>22 coaches, tiers and CVI metrics</small></span><ArrowUpRight size={17}/></Link>

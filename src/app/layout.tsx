@@ -21,7 +21,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><title>IPL Auction Showdown | Paradox in Margazhi’27</title><meta name="description" content="Official IPL Auction Showdown portal for Paradox in Margazhi’27. Explore player sets, Coaches Set 43, live auction presentations and franchise squads." /><meta name="theme-color" content="#080a10" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /></head>
+      <head><title>IPL Auction Showdown | Paradox in Margazhi’27</title><meta name="description" content="Official IPL Auction Showdown portal for Paradox in Margazhi’27. Explore player sets, Coaches Set 43, live auction presentations." /><meta name="theme-color" content="#080a10" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /></head>
       <body className="bg-background">
         <FirebaseClientProvider>
           <div className="site-ambient" aria-hidden="true" />

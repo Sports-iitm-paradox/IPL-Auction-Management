@@ -13,7 +13,7 @@ export default function AboutPage(){
  return <div className="about-page">
   <section className="about-hero">
    <div className="about-hero-mark"><img src="/brand/margazhi27-wordmark-white.webp" alt="Paradox in Margazhi’27 official wordmark"/></div>
-   <div className="about-hero-copy"><span className="ops-eyebrow">OFFICIAL EVENT PLATFORM</span><h1>IPL Auction<br/><em>Showdown</em></h1><p>A purpose-built auction and presentation portal for Paradox in Margazhi’27 — bringing the player pool, coach valuations, live lots and franchise information into one coherent experience.</p><div className="about-chips"><span>PARADOX IN MARGAZHI’27</span><i/><span>SPORTS DEPARTMENT</span><i/><span>2027 EDITION</span></div></div>
+   <div className="about-hero-copy"><span className="ops-eyebrow">OFFICIAL EVENT PLATFORM</span><h1>IPL Auction<br/><em>Showdown</em></h1><p>A purpose-built auction and presentation portal for Paradox in Margazhi’27 — bringing the player pool, coach valuations, live lots into one coherent experience.</p><div className="about-chips"><span>PARADOX IN MARGAZHI’27</span><i/><span>SPORTS DEPARTMENT</span><i/><span>2027 EDITION</span></div></div>
    <div className="about-hero-number" aria-hidden="true">27</div>
   </section>
   <section className="about-section">

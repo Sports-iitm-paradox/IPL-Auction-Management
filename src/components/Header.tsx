@@ -33,7 +33,6 @@ export default function Header() {
   const nav: NavItem[] = [
     { href: "/players", label: "Players", icon: Users },
     { href: "/coaches", label: "Coaches", icon: ContactRound },
-    { href: "/squads", label: "Franchises", icon: Trophy },
     { href: "/rulebook", label: "Rules", icon: BookOpen },
     { href: "/credits", label: "About", icon: ShieldCheck },
   ];
