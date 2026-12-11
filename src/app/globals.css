@@ -715,3 +715,124 @@ body:has(.auction-live-stage) .fixed.bottom-0 .animate-marquee .text-5xl{
   .live-player-details .grid>div{padding:8px 10px!important}
   .live-player-details>div:last-child{margin-top:12px!important;padding:14px!important}
 }
+
+
+/* Margazhi '27 broadcast polish */
+.auction-live-stage{
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(255,105,175,.095),transparent 32%),
+    radial-gradient(ellipse at 82% 85%,rgba(91,132,255,.055),transparent 36%),
+    #08090d!important;
+}
+.live-player-card{
+  position:relative!important;
+  isolation:isolate!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  background:linear-gradient(135deg,#11131b 0%,#0c0d13 65%,#121018 100%)!important;
+}
+.live-player-card:before{
+  content:"MARGAZHI ’27  /  IPL AUCTION";
+  position:absolute;z-index:8;top:0;left:0;
+  padding:10px 16px;
+  color:rgba(255,255,255,.55);
+  font:800 9px/1.2 system-ui,sans-serif;
+  letter-spacing:.24em;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  border-right:1px solid rgba(255,255,255,.08);
+  background:rgba(8,9,13,.68);
+  backdrop-filter:blur(12px);
+}
+.live-player-card:after{
+  content:"●  LIVE";
+  position:absolute;z-index:8;top:9px;right:14px;
+  color:#ff6ab0;
+  font:900 10px/1.2 system-ui,sans-serif;
+  letter-spacing:.18em;
+  text-shadow:0 0 18px rgba(255,105,175,.28);
+  animation:mg-live-breathe 2s ease-in-out infinite;
+}
+@keyframes mg-live-breathe{0%,100%{opacity:1}50%{opacity:.58}}
+.live-player-visual{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,105,175,.10),transparent 52%),
+    linear-gradient(145deg,#151722,#0b0c11)!important;
+}
+.live-player-visual>div{
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.025),transparent 35%),
+    #0b0d13!important;
+  box-shadow:0 20px 70px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.025)!important;
+}
+.live-player-visual img{filter:drop-shadow(0 14px 26px rgba(0,0,0,.32))!important}
+.live-player-visual .bg-primary{
+  box-shadow:0 8px 26px rgba(255,105,175,.18)!important;
+  font-size:11px!important;letter-spacing:.14em!important;
+}
+.live-player-details h1{
+  text-shadow:0 4px 28px rgba(255,255,255,.055)!important;
+  letter-spacing:-.045em!important;
+}
+.live-player-details .grid>div{
+  border:1px solid rgba(255,255,255,.085)!important;
+  border-radius:8px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+  border-left:2px solid rgba(255,105,175,.48)!important;
+}
+.live-player-details .grid span{
+  color:#9b96a4!important;
+  letter-spacing:.16em!important;
+}
+.live-player-details .grid strong,.live-player-details .grid p{
+  color:#f5f1f6!important;
+  letter-spacing:.035em!important;
+}
+.live-player-details>div:last-child{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:9px!important;
+  background:linear-gradient(115deg,#ff66ad 0%,#f44b9b 58%,#dc3e88 100%)!important;
+  color:#160812!important;
+  box-shadow:7px 7px 0 rgba(255,105,175,.12),0 16px 42px rgba(255,65,150,.10)!important;
+}
+.live-player-details>div:last-child:after{
+  content:"M27";
+  position:absolute;right:16px;bottom:-20px;
+  font:900 100px/1 system-ui,sans-serif;
+  letter-spacing:-.1em;color:rgba(28,5,17,.065);
+  pointer-events:none;
+}
+.live-player-details>div:last-child span{
+  color:rgba(25,5,15,.62)!important;
+}
+.live-player-details>div:last-child .text-8xl{
+  color:#160812!important;
+  text-shadow:0 2px 0 rgba(255,255,255,.12)!important;
+}
+.live-player-details>div:last-child .text-4xl{color:rgba(25,5,15,.5)!important}
+body:has(.auction-live-stage) .fixed.bottom-0{
+  border-top:1px solid rgba(255,255,255,.13)!important;
+  background:linear-gradient(90deg,#11121a,#090a0e 55%,#111019)!important;
+  box-shadow:0 -12px 35px rgba(0,0,0,.24)!important;
+}
+body:has(.auction-live-stage) .fixed.bottom-0>div:first-child{
+  background:linear-gradient(135deg,#ff70b5,#e94892)!important;
+}
+body:has(.auction-live-stage) .fixed.bottom-0>div:first-child span{
+  color:#190711!important;font-style:normal!important;letter-spacing:.22em!important;
+}
+body:has(.auction-live-stage) .fixed.bottom-0 .animate-marquee .text-4xl{
+  letter-spacing:-.025em!important;
+}
+.broadcast-result-stamp{
+  border-radius:10px!important;
+  box-shadow:0 30px 100px rgba(0,0,0,.5)!important;
+  backdrop-filter:blur(18px)!important;
+}
+@media(max-width:900px){
+  .live-player-card:before{font-size:8px;padding:8px 10px}
+  .live-player-card:after{font-size:9px;right:10px;top:8px}
+  .live-player-details>div:last-child:after{font-size:72px;bottom:-14px}
+}

@@ -28,6 +28,5 @@ export default function AboutPage(){
    <div><span>03 / CONTACT</span><h2>Official channel.</h2><p>For departmental escalation, technical enquiries or complaints involving an Organising Committee member, contact the Paradox Sports Department.</p></div>
    <a href="mailto:sports@iitmparadox.org" className="about-email"><span><Mail size={18}/><small>PARADOX SPORTS DEPARTMENT</small><b>SPORTS@IITMPARADOX.ORG</b></span><ExternalLink size={18}/></a>
   </section>
-  <footer className="about-bottom"><img src="/brand/margazhi27-wordmark-white.webp" alt="Paradox in Margazhi’27"/><p>IPL Auction Showdown · Official event portal</p><span>© Paradox in Margazhi’27</span></footer>
  </div>
 }

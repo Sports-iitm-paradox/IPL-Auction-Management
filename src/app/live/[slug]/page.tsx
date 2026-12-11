@@ -163,7 +163,7 @@ export default function PublicLivePage() {
       {/* Broadcast Ticker */}
       <div className="fixed bottom-0 left-0 w-full h-28 bg-card border-t-2 border-foreground flex items-center z-[100] shadow-2xl">
           <div className="bg-foreground px-16 h-full flex items-center z-10">
-              <span className="text-white font-black text-3xl uppercase tracking-[0.5em] italic whitespace-nowrap">LEDGER</span>
+              <span className="text-white font-black text-3xl uppercase tracking-[0.5em] italic whitespace-nowrap">AUCTION UPDATE</span>
           </div>
           <div className="flex-1 overflow-hidden relative h-full">
               <div className="animate-marquee whitespace-nowrap flex flex-row items-center gap-32 absolute inset-0 py-6">
