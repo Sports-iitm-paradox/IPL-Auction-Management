@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { cn, shuffleArray } from '@/lib/utils';
 import Image from 'next/image';
 import { useFirestore, useUser, useDoc, useMemoFirebase, updateDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
-import { doc, serverTimestamp, DocumentReference } from 'firebase/firestore';
+import { doc, serverTimestamp, DocumentReference, deleteField } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from '@/components/ui/badge';
@@ -123,6 +123,7 @@ export default function FullScreenView({ set }: { set: PlayerSet }) {
         hammerStep: 0, 
         isSold: false, 
         isUnsold: false,
+        previousBidBeforeIncrease: deleteField(),
         currentPlayerId: nextId,
         undrawnIds: remaining,
         lastUpdated: serverTimestamp() 
@@ -157,7 +158,26 @@ export default function FullScreenView({ set }: { set: PlayerSet }) {
 
     setTimer(DEFAULT_TIMER);
     setIsTimerActive(true);
-    updateDocumentNonBlocking(auctionRef, { currentBid: newBid, hammerStep: 0, lastUpdated: serverTimestamp() });
+    updateDocumentNonBlocking(auctionRef, {
+      currentBid: newBid,
+      previousBidBeforeIncrease: auction.currentBid,
+      hammerStep: 0,
+      lastUpdated: serverTimestamp()
+    });
+  };
+
+  const handleUndoBidIncrease = () => {
+    if (!auction || !auctionRef || auction.previousBidBeforeIncrease == null ||
+        auction.status !== 'bidding' || auction.isSold || auction.isUnsold || auction.hammerStep > 0) return;
+    clearHammerSequence();
+    updateDocumentNonBlocking(auctionRef, {
+      currentBid: auction.previousBidBeforeIncrease,
+      previousBidBeforeIncrease: deleteField(),
+      hammerStep: 0,
+      lastUpdated: serverTimestamp()
+    });
+    setTimer(DEFAULT_TIMER);
+    setIsTimerActive(true);
   };
 
   const handleHammerCall = () => {
@@ -427,6 +447,9 @@ export default function FullScreenView({ set }: { set: PlayerSet }) {
                                         </motion.span>
                                         <span className="text-2xl lg:text-3xl font-headline font-black italic opacity-40 uppercase">₹ LAKH</span>
                                     </div>
+                                    <div className="mt-3 text-sm lg:text-base font-black uppercase tracking-[0.2em] text-white/70">
+                                      Next Bid · ₹{auction.currentBid + (auction.currentBid < 100 ? 5 : auction.currentBid < 200 ? 10 : auction.currentBid < 500 ? 20 : 50)} Lakh
+                                    </div>
                                 </div>
 
                                 {isTimerActive && (
@@ -475,6 +498,14 @@ export default function FullScreenView({ set }: { set: PlayerSet }) {
                       className="h-16 flex-1 text-xl vector-button bg-primary text-white hover:bg-primary/90"
                     >
                       Increase Bid
+                    </Button>
+                    <Button
+                      onClick={handleUndoBidIncrease}
+                      disabled={auction.previousBidBeforeIncrease == null || auction.hammerStep > 0}
+                      variant="outline"
+                      className="h-16 px-6 text-base vector-button border-amber-500/40 text-amber-600 hover:bg-amber-500/10"
+                    >
+                      <Undo2 className="mr-2 h-5 w-5" /> Undo Bid
                     </Button>
                     <Button 
                       onClick={handleHammerCall} 

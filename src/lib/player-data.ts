@@ -68,7 +68,7 @@ export interface ActionEvent {
 
 export interface ActiveAuctionState extends DocumentData {
   currentPlayerId: string;
-  currentBid: number;
+  currentBid: number;\n  /** One-step recovery for an accidental Increase Bid click. */\n  previousBidBeforeIncrease?: number;
   status: 'idle' | 'drawing' | 'bidding' | 'sold' | 'unsold';
   hammerStep: number; // 0: None, 1: Once, 2: Twice, 3: Final Call, 4: Sold
   isSold: boolean;

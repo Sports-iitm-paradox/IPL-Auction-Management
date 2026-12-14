@@ -145,6 +145,9 @@ export default function PublicLivePage() {
                                               <span className="text-8xl font-mono font-black tracking-tighter leading-none">{auction.currentBid}</span>
                                               <span className="text-4xl font-headline font-black italic uppercase opacity-40">₹ LAKH</span>
                                           </div>
+                                          <div className="mt-3 text-sm font-black uppercase tracking-[0.2em] text-white/70">
+                                            Next Bid · ₹{auction.currentBid + (auction.currentBid < 100 ? 5 : auction.currentBid < 200 ? 10 : auction.currentBid < 500 ? 20 : 50)} Lakh
+                                          </div>
                                       </div>
                                   </div>
                               </div>
