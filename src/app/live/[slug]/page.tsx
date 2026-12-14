@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, DocumentReference } from 'firebase/firestore';
-import { PlayerSet, ActiveAuctionState } from '@/lib/player-data';
+import { PlayerSet, ActiveAuctionState, ActionEvent } from '@/lib/player-data';
 import { COACHES_SET_43 } from '@/lib/coach-catalogue';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
@@ -38,7 +38,7 @@ export default function PublicLivePage() {
     return set?.players.find(p => p.id === auction.currentPlayerId) || null;
   }, [auction?.currentPlayerId, set?.players]);
 
-  const marqueeHistory = useMemo(() => {
+  const marqueeHistory = useMemo<ActionEvent[]>(() => {
     if (!auction?.history) return [];
     return auction.history.slice(-20).reverse();
   }, [auction?.history]);
